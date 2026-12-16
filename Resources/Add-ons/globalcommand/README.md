@@ -1,97 +1,65 @@
-# :star: 1MoreBlock.com CMI Add-on
+# 1MoreBlock.com | CMI Global Commands
 
-## CMI Global Commands
+**Version 1.0.2 · Build 005 · 16 December 2026**
 
-This is a `CMI CustomAlias` add-on made by Floris, for CMI 9.2.x.x or newer, and Minecraft 1.19.x
+A CMI CustomAlias by Floris (mrfloris) for [1MoreBlock.com](https://1moreblock.com/).
 
-1MB Global Commands are a helper for the server owner or their team members to easily add the ability to run certain commands on all players that currently do not support this. 
+Use `/gcmd` to run a preset action for everyone currently online. For example, staff can send event instructions that players can read again after chat scrolls past.
+
+**[Download 1MB-gcmd.yml](https://raw.githubusercontent.com/mrfdev/CMI/master/Resources/Add-ons/globalcommand/1MB-gcmd.yml)** · [View the YAML](./1MB-gcmd.yml) · [Installation](#installation-instructions)
+
+## Send a 24-hour event reminder
+
+```text
+/gcmd mail Meet at /santa for the gift hunt. Bring an empty inventory slot!
+```
+
+Each player online when you run the command gets an individual message in `/mail`. Players who join later are excluded. The message expires **24 hours after sending**, even if the recipient logs out. Everything after `mail` is the message, so leave the duration out of your command.
+
+CMI uses [`allPlayers!`](https://www.zrips.net/cmi/commands/specialized/) to fill in each recipient’s name and [`mail sendtemp`](https://www.zrips.net/cmi/commands/) to set the 24-hour expiry. This leaves the retention period for other mail unchanged.
 
 ## Commands
 
-This is meant for team members, not for players, there is a required permission to see (see below).
+Type `/gcmd` for the syntax, use `/gcmd help` for in-game help, or press Tab after `/gcmd ` for suggestions. Every action below targets **all online players**.
 
-```
-/gcmd
-This is the main command, below it we will have a preset of per-player commands for easy server management. Typing just /gcmd will result in a bit of introduction info and displays the syntax on how to use this custom command.
-
-/gcmd help
-This will display all the (current) added commands you can pick from, it will try to briefly explain what will happen when you use it. 
-
-/gcmd <command> (param)
-Follow the tab suggestions to pick a command from the preset of commands, and some commands have additional params.
-```
-
-```
-/gcmd tfly <timeInSeconds>
-Give all players temp fly for x seconds
-
-/gcmd tgod <timeInSeconds>
-Give all players temp immortality (god mode) for x seconds
-
-/gcmd launch
-Fling all the players into the air at an angle (there shouldn't be damage on landing)
-
-/gcmd mobs <type> 
-Type can be blaze, creeper, or zombie. Of course you can add your own.
-This will load 3 of them in a range around the player, and tries to target that player.
-
-/gcmd msg <yourmsg>
-This will send a /cmi msg to all players in a fixed format. Kinda useless, if it is a msg to all, you might as well use /cmi broadcast of course, but for demo purposes I've included it.
-```
+| Command | What it does |
+| --- | --- |
+| `/gcmd mail <message>` | Sends a message to each player's mailbox for 24 hours. An empty message shows the usage hint. |
+| `/gcmd msg <message>` | Sends an immediate private chat message with the server prefix. |
+| `/gcmd tfly <seconds>` | Grants temporary flight. |
+| `/gcmd tgod <seconds>` | Grants temporary invulnerability. |
+| `/gcmd kit <kit>` | Gives the named CMI kit to each player. |
+| `/gcmd exp add <amount>` | Adds experience. Use `10` for points or `10L` for levels. |
+| `/gcmd exp take <amount>` | Removes experience. |
+| `/gcmd exp set <amount>` | Sets each player's experience to the specified amount. |
+| `/gcmd exp clear` | Clears every online player's experience. |
+| `/gcmd launch` | Launches players into the air with CMI's `-nodamage` option. |
+| `/gcmd mobs <type>` | Spawns three mobs near each player and targets that player. Tab suggests `creeper`, `zombie` and `blaze`. |
 
 ## Permission
 
-Commands selected will run from asConsole!, but you can ofcourse customize anything you want in the addon. 
+Grant **`cmi.customalias.gcmd`** only to trusted staff. The alias uses `Perm: true` and runs actions as console. Anyone with access to the mail option also has access to the other presets, including `exp clear`.
 
-Required permission node for the person who is allowed to use /gcmd
+To grant access to one staff member with LuckPerms, replace `<uuid>` with their server UUID.
+
+```text
+/lp user <uuid> permission set cmi.customalias.gcmd true
 ```
-cmi.customalias.gcmd
-```
-Example for luckperms: `/lp user bobby permission set cmi.customalias.gcmd true`
 
-Okay, **let's get started**. Thank you for being interested in this little add-on.
+## Installation instructions
 
-Prerequisites. Make sure your Spigot or Paper jar is up to date and at least 1.18.2, as well as CMI / CMILib. And of course backup everything before making changes. And that you've given players the appropriate permission nodes.
+The 1MoreBlock.com server runs Minecraft **26.3**, Paper **26.3 build 277**, CMI **9.8.12.2** and CMILib **1.6.1.5**. These versions describe the server at the time of this release.
 
-## Download Instructions
+1. Back up your existing alias if you have one. Save [1MB-gcmd.yml](https://raw.githubusercontent.com/mrfdev/CMI/master/Resources/Add-ons/globalcommand/1MB-gcmd.yml) in `plugins/CMI/CustomAlias/`. Keep only one definition of `gcmd`.
+2. Review the presets and the [permission](#permission) before granting access.
+3. Restart the server to register the alias and tab suggestions. For an existing alias, you can run `/cmi reload` to pick up edits. If suggestions are stale, check again after a restart.
+4. Run `/gcmd help` and type `/gcmd ` followed by Tab. To check the mail syntax without messaging anyone, run `/gcmd mail` with no text.
 
-You only need the CMI add-on for this to work.
+## Customizing the alias
 
-- :file_folder: (CMI Add-on) [1MB-gcmd.yml](/Resources/Add-ons/globalcommand/1MB-gcmd.yml)
+Edit `Cmds` and `CustomTabs` together so the help and suggestions match your presets. Keep a copy of local changes before updating. See the [video walkthrough](https://youtu.be/acZS_Ci88uo) for an introduction to this add-on. Suggestions and pull requests are welcome.
 
+## Release notes
 
-## Installation Instructions
-
-- Get the `.yml` file and open it in your favorite YAML editor. Such as Notepad++ on Windows or Sublime Text 4 on macOS. You cannot use a regular notepad or Microsoft Word.
-
-- After some initial customizing or perhaps adding any command you want to include, you could delete the commands you don't wish to use. And/or add more to your liking.
-
-- You can now start adding the permission to the appropriate group(s) or user(s).
-
-- Next, add the CMI file into the `~/plugins/CMI/CustomAlias/` folder, so you get: `~/plugins/CMI/CustomAlias/1MB-gcmd.yml` and type `/CMI reload`.
-
-- Ideally, to properly register all these commands I do recommend to `/stop` the server, and start it again. Just a /cmi reload will work, but the commands will show red until you restart. And tab-suggestions probably won't work until you restart either. So, /stop and start again is my suggestion!
-
-You can now go into the game and try out the commands on your players.
-
-## How to use this 1MB-Addon .yml file?
-
-You can open it in your favorite editor, make changes accordingly. You can also in-game edit and delete commands, or even add more. 
-
-This video shows you a bit more behind the scenes: https://youtu.be/acZS_Ci88uo
-
-## Contributions?
-
-You're more than welcome to offer fixes, contributions, adjustments, suggestions. Feel free to clone and make a pull request. We can discuss and review your contributions and probably merge them into the main branch. 
-
-## TODO
-
-n/a
-
-## The reason for this Add-on
-
-On the Zrips Discord Community server I see the question in the CMI #help channel every once in a while. I thought, instead of having a dozen little .yml add-ons to demo how to do it for that command, why not build a collectino under a common /gcmd instead in just one add-on. Here it is. 
-
-# Misc.
-
-- Last updated on June 17th, 2022 | Version 1.0.1 build 004 (first public beta), by Floris
+- **1.0.2 build 005 · 16 December 2026** — Added `/gcmd mail` with a 24-hour expiry, usage hint, help and tab completion. Added the versioned 1MoreBlock.com header and documented the kit and experience commands.
+- **1.0.1 build 004 · 17 June 2022** — First public beta, credited to FlorisCMIBot.
