@@ -107,10 +107,10 @@ Here's an example of how this looks and how you can test this:
 > lp editor
   [LP] Preparing a new editor session, please wait...
   [LP] Click the link below to open the editor:
-  https://luckperms.net/editor/C0xRbDj9T1
-> lp user mrfloris info
-  [LP] > User Info: mrfloris
-  [LP] - UUID: 631e3896-da2a-4077-974b-d047859d76bc
+  <private editor URL>
+> lp user <uuid> info
+  [LP] > User Info: ExamplePlayer
+  [LP] - UUID: <uuid>
   [LP]     (type: mojang)
   [LP] - Status: Offline
   [LP] - Parent Groups:
@@ -121,14 +121,14 @@ Here's an example of how this looks and how you can test this:
   [LP]     Suffix: None
   [LP]     Primary Group: 1mb_owner
   [LP]     Meta: (weight=14) (primarygroup=1mb_owner)
-> lp applyedits AgHNFd5TCt
+> lp applyedits <edit-code>
    [LP] Web editor data was applied to group 1mb_owner successfully.
    [LP] (1 addition and 1 deletion)
    +  prefix.14.&4(Owner) (true)
    -  prefix.14.&4 (true)
-> lp user mrfloris info
-  [LP] > User Info: mrfloris
-  [LP] - UUID: 631e3896-da2a-4077-974b-d047859d76bc
+> lp user <uuid> info
+  [LP] > User Info: ExamplePlayer
+  [LP] - UUID: <uuid>
   [LP]     (type: mojang)
   [LP] - Status: Offline
   [LP] - Parent Groups:
