@@ -28,3 +28,25 @@ sellLogs/
 items_ES.yml
 1MB-finduser-script.sh
 1MB-safety-script.sh
+
+# Generated CMI saves in current and older server layouts
+[Ss]kins[Cc]ache.yml*
+[Cc]hat[Rr]ooms.yml*
+[Ww]arps.yml*
+[Ww]orld[Nn]ames.yml*
+[Uu]ser[Cc]ache.json
+[Pp]layer[Dd]ata/
+*.log
+*.log.*
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sql
+*.sql.gz
+.env
+.env.*
+!.env.example
+*.key
+[Dd]ata[Bb]ase[Ii]nfo.yml*
